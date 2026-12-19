@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.frpelistv.app",
+      "sha256_cert_fingerprints": [
+        "2B:7E:75:71:A2:61:63:48:82:28:22:89:16:35:A9:79:74:05:31:2B:08:C1:CF:A2:56:98:D8:6B:46:95:98:B1"
+      ]
+    }
+  }
+]

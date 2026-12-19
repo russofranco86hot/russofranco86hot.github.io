@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abrir en FrPelisTV</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #111; color: #eee; font-family: system-ui, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
+  .card { max-width: 420px; }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; }
+  p { color: #aaa; line-height: 1.4; }
+  a.btn { display: inline-block; margin-top: 16px; padding: 14px 24px; border-radius: 10px;
+          background: #e50914; color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎬 Abriendo FrPelisTV…</h1>
+  <p>Si no se abre solo, tocá el botón. Necesitás tener FrPelisTV instalado.</p>
+  <a class="btn" id="open" href="#">▶ Abrir en FrPelisTV</a>
+</div>
+<script>
+  (function () {
+    var d = new URLSearchParams(location.search).get('d') || '';
+    d = d.replace(/[^A-Za-z0-9_=-]/g, '');
+    var target = d
+      ? 'intent://play?d=' + d + '#Intent;scheme=frpelistv;package=com.frpelistv.app;end'
+      : 'intent://#Intent;scheme=frpelistv;package=com.frpelistv.app;end';
+    if (!/android/i.test(navigator.userAgent)) target = 'frpelistv://play?d=' + d;
+    document.getElementById('open').href = target;
+    location.replace(target);
+  })();
+</script>
+</body>
+</html>
